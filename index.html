@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webvision - Agence Web & Audiovisuelle</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="css/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/tailwind-index.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <!-- Fichier CSS Externe -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Indique au CSS que le JS fonctionne : sans lui, le contenu reste visible (jamais de page vide si le JS plante) -->
+    <script> /* Active les comportements progressifs de la page dès le chargement. */
+        document.documentElement.classList.add('js', 'wv-intro-pending'); /* Prépare l’écran d’entrée avant le premier affichage. */
+        try { /* Protège la page si le navigateur interdit le stockage de session. */
+            if (sessionStorage.getItem('wvTransitionTarget') === 'index') { /* Détecte le retour de Média afin d’ouvrir l’iris sur l’accueil. */
+                document.documentElement.classList.add('wv-page-arriving'); /* Affiche l’iris fermé avant le premier rendu de l’index. */
+                sessionStorage.removeItem('wvTransitionTarget'); /* Consomme la transition pour ne pas la rejouer au rechargement. */
+            } /* Termine la détection du retour depuis Média. */
+            if (sessionStorage.getItem('webvisionIntroSeen') === '1') { /* Vérifie si l’écran d’entrée a déjà été joué dans cet onglet. */
+                document.documentElement.classList.add('wv-intro-seen', 'wv-index-refresh'); /* Cache le voile et prépare le fondu des accroches à chaque rechargement. */
+                document.documentElement.classList.remove('wv-intro-pending'); /* Évite de bloquer le défilement au retour depuis Média. */
+                document.addEventListener('DOMContentLoaded', () => document.getElementById('wv-intro')?.classList.add('is-dismissed')); /* Masque le rideau avant qu’il ne puisse s’animer. */
+            } /* Termine la vérification de la première visite de la session. */
+        } catch (error) { /* Continue sans stockage si les réglages de confidentialité le bloquent. */
+            document.documentElement.classList.add('wv-intro-pending'); /* Garde l’écran d’entrée utilisable dans ce cas. */
+        } /* Termine la lecture sécurisée du stockage. */
+    </script>
+</head>
+<body class="bg-brandSmoky text-gray-100 font-sans antialiased overflow-x-hidden">
+    <!-- Iris unique utilisé par les deux navigations entre l’index et Média. -->
+    <div class="wv-page-transition" aria-hidden="true"></div>
+    <!-- Écran d’entrée activé par le visiteur avant la révélation du hero. -->
+    <div class="wv-entry-curtain" id="wv-intro" role="dialog" aria-modal="true" aria-labelledby="wv-intro-title">
+        <div class="wv-intro-content">
+            <p class="wv-intro-kicker">Deux métiers, un seul regard</p>
+            <div class="wv-intro-marks" aria-hidden="true">
+                <img class="wv-intro-mark wv-intro-mark-web" src="assets/brand/icone-webvision.svg" alt="">
+                <span class="wv-intro-mark-divider"></span>
+                <img class="wv-intro-mark wv-intro-mark-media" src="assets/brand/icone-webvision-media.svg" alt="">
+            </div>
+            <h1 class="wv-intro-title" id="wv-intro-title">WEBVISION</h1>
+            <button class="wv-intro-enter" id="wv-intro-enter" type="button">
+                <span>Entrer dans l’univers Webvision</span>
+                <span class="wv-intro-enter-arrow" aria-hidden="true">↓</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation principale avec ouverture du menu plein écran -->
+    <header id="navbar" class="wv-header">
+        <div class="wv-header-inner">
+            <a href="#accueil" class="wv-brand-link" aria-label="Webvision, accueil">
+                <img src="assets/brand/logo-webvision.svg" alt="Webvision" height="40">
+            </a>
+            <button id="menu-btn" class="wv-menu-toggle" type="button" aria-expanded="false" aria-controls="full-screen-menu" aria-label="Ouvrir le menu">
+                <span class="wv-menu-zigzag" aria-hidden="true"><svg viewBox="0 0 32 18" focusable="false"><polyline points="1,15 8,3 15,15 22,3 31,15" /></svg></span>
+                <span id="menu-btn-label">Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <nav id="full-screen-menu" class="wv-menu-overlay" aria-label="Navigation principale" aria-hidden="true" inert>
+        <div class="wv-menu-inner">
+            <ol class="wv-menu-links">
+                <li><a href="#accueil"><span>01</span> Accueil</a></li>
+                <li><a href="#a-propos"><span>02</span> À propos</a></li>
+                <li><a href="#realisations"><span>03</span> Réalisations</a></li>
+                <li><a href="#services"><span>04</span> Services</a></li>
+                <li><a href="#contact"><span>05</span> Contact</a></li>
+            </ol>
+            <aside class="wv-menu-contact">
+                <p class="wv-menu-kicker">Demander un devis</p>
+                <p>Deux métiers, un seul regard.</p>
+                <a class="wv-button wv-button-dark" href="#contact">Préparer mon devis <span aria-hidden="true">↗</span></a>
+                <span class="wv-menu-signature">Voir plus loin.</span>
+            </aside>
+        </div>
+    </nav>
+
+    <!-- Hero de l’agence : titre direct et visuel léger construit en CSS -->
+    <section id="accueil" class="wv-hero">
+        <div class="wv-hero-copy">
+            <p class="wv-kicker">WEBVISION — WEB &amp; IMAGE</p>
+            <!-- Le titre accessible reste entier ; les deux lignes visuelles se révèlent au chargement. -->
+            <h1 aria-label="Nous construisons votre site. Nous filmons votre histoire.">
+                <span class="wv-hero-title-line wv-hero-title-line-first" aria-hidden="true">Nous construisons votre site.</span>
+                <span class="wv-hero-title-line wv-hero-title-line-second" aria-hidden="true">Nous filmons votre histoire.</span>
+            </h1>
+            <p class="wv-hero-intro">Le mariage parfait entre le développement web sur-mesure et l’impact visuel d’une production audiovisuelle et photographique professionnelle.</p>
+            <div class="wv-hero-actions">
+                <a class="wv-button" href="portfolio-media.html">Explorer le portfolio média <span aria-hidden="true">↗</span></a>
+                <a class="wv-text-link" href="#contact">Parler de mon projet <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="wv-hero-visual" aria-hidden="true">
+            <div class="wv-viewfinder">
+                <i class="wv-viewfinder-corner top-left"></i><i class="wv-viewfinder-corner top-right"></i>
+                <i class="wv-viewfinder-corner bottom-left"></i><i class="wv-viewfinder-corner bottom-right"></i>
+                <!-- Cette photo remplit tout le viseur et évoque le développement web. -->
+                <div class="wv-browser-card">
+                    <img class="wv-browser-image" src="assets/image/web-development-workspace.webp" alt="" fetchpriority="high">
+                    <!-- Ce reflet se déplace seulement dans la zone de l’écran, sans ajouter de faux code. -->
+                    <span class="wv-screen-sheen" aria-hidden="true"></span>
+                </div>
+                <!-- Cette photo de cadreur remplit le panneau vidéo superposé sans montrer son visage. -->
+                <div class="wv-film-card">
+                    <img class="wv-film-image" src="assets/image/hero-video-operator.webp" alt="" fetchpriority="high">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2 : À PROPOS ==================== -->
+<section id="a-propos" class="relative py-28 bg-brandDark border-t border-white/5 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- En-tête de section avec effet Gradient Glow (Canvas moderne) -->
+        <div class="reveal text-center max-w-3xl mx-auto mb-20">
+            <div class="inline-block p-[1px] rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 mb-4">
+                <span class="block px-4 py-1.5 rounded-full bg-brandDark text-xs font-semibold tracking-wider text-blue-400 uppercase">
+                    Notre Vision & Expertise
+                </span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-6">
+                L'alliance du <span class="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Digital</span> et de l'<span class="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">Image</span>.
+            </h2>
+            <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+                Une synergie moderne et agile entre développement web sur-mesure et production audiovisuelle & photographique professionnelle.
+            </p>
+        </div>
+
+        <!-- Grand panneau unique : il met Webvision et la photo de développement Web au premier plan. -->
+        <div class="reveal wv-about-showcase mb-20">
+            <div class="wv-about-feature flex min-h-[26rem] items-center overflow-hidden rounded-3xl border border-white/10 px-7 py-12 sm:px-12 md:min-h-[32rem] md:px-20">
+                <div class="wv-about-copy relative z-10 max-w-2xl text-left">
+                    <h3 class="mb-5 text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
+                        WEBVISION<span class="text-blue-500">.</span>
+                    </h3>
+                    <p class="max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
+                        Un partenariat agile & direct reliant la précision du code à la puissance créative de l'image.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Chiffres clés / Compteurs animés -->
+        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-brandCard/30 border border-white/5 text-center backdrop-blur-sm">
+                <div class="text-3xl sm:text-4xl font-black text-white mb-1 flex items-center justify-center gap-1">
+                    Approche
+                </div>
+                <div class="text-xs sm:text-sm text-gray-400 font-medium">Écoute et accompagnement</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-brandCard/30 border border-white/5 text-center backdrop-blur-sm">
+                <div class="text-3xl sm:text-4xl font-black text-blue-400 mb-1 flex items-center justify-center gap-1">
+                    Web
+                </div>
+                <div class="text-xs sm:text-sm text-gray-400 font-medium">Sites internet sur mesure</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-brandCard/30 border border-white/5 text-center backdrop-blur-sm">
+                <div class="text-3xl sm:text-4xl font-black text-purple-400 mb-1 flex items-center justify-center gap-1">
+                    Image
+                </div>
+                <div class="text-xs sm:text-sm text-gray-400 font-medium">Vidéo et photographie</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-brandCard/30 border border-white/5 text-center backdrop-blur-sm">
+                <div class="text-3xl sm:text-4xl font-black text-pink-400 mb-1 flex items-center justify-center gap-1">
+                    Équipe
+                </div>
+                <div class="text-xs sm:text-sm text-gray-400 font-medium">Échange direct sur votre besoin</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SECTION : RÉALISATIONS ==================== -->
+<section id="realisations" class="wv-realisations-section border-t">
+    <div class="wv-realisations-inner">
+        <div class="wv-realisations-heading reveal">
+            <h2>Réalisations</h2>
+        </div>
+        <div class="wv-realisations-grid">
+            <!-- Copier le bloc de la carte pour ajouter un projet -->
+            <article class="wv-realisation-card">
+                <div class="wv-realisation-capture" role="img" aria-label="[Capture du projet à fournir]">
+                    <span class="wv-realisation-capture-placeholder">[Capture du projet à fournir]</span>
+                    <i class="wv-realisation-corner top-left" aria-hidden="true"></i>
+                    <i class="wv-realisation-corner top-right" aria-hidden="true"></i>
+                    <i class="wv-realisation-corner bottom-left" aria-hidden="true"></i>
+                    <i class="wv-realisation-corner bottom-right" aria-hidden="true"></i>
+                    <!-- Quand la capture sera fournie, remplacer ce cadre par une image WebP d’environ 900 px, avec width="900", loading="lazy" et un alt descriptif. -->
+                </div>
+                <div class="wv-realisation-copy">
+                    <h3>[Nom du projet]</h3>
+                    <p>[Description du projet]</p>
+                    <div class="wv-realisation-actions">
+                        <span class="wv-realisation-link-placeholder">[Lien du site]</span>
+                        <a class="wv-realisation-link" href="[Lien du site]" target="_blank" rel="noopener noreferrer">Voir le site ↗</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="wv-media-gateway">
+            <div class="wv-media-gateway-copy">
+                <span class="wv-media-gateway-kicker">Pôle Cadrage, Montage &amp; Photo</span>
+                <h3 class="wv-media-gateway-title">Découvrez toutes les réalisations vidéo &amp; photo</h3>
+                <p class="wv-media-gateway-description">Parcourez les événements couverts, les tournages, les clips et les galeries photo déjà réalisés par notre cadreur-monteur et photographe professionnel.</p>
+            </div>
+            <div class="wv-media-gateway-action">
+                <a href="portfolio-media.html" class="wv-media-gateway-link">Explorer le Portfolio Média <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SECTION 3 : MES SERVICES & TARIFS ==================== -->
+<!-- Pas de reveal sur la section : elle porte le fond et la lueur d'arrière-plan -->
+<section id="services" class="relative py-28 bg-brandDark/95 border-t border-white/5 overflow-clip" data-service-scene="all">
+    <!-- Lueur d'arrière-plan -->
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+    <!-- Les deux photos approuvées servent de décors de service et changent selon la catégorie active. -->
+    <div class="wv-service-scene" aria-hidden="true">
+        <img class="wv-service-scene-web" src="assets/image/web-development-workspace.webp" alt="" loading="lazy" decoding="async">
+        <img class="wv-service-scene-media" src="assets/image/hero-video-operator.webp" alt="" loading="lazy" decoding="async">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- En-tête de section : reveal (badge, titre et texte apparaissent ensemble) -->
+        <div class="reveal text-center max-w-3xl mx-auto mb-16">
+            <div class="inline-block p-[1px] rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 mb-4">
+                <span class="block px-4 py-1.5 rounded-full bg-brandDark text-xs font-semibold tracking-wider text-blue-400 uppercase">
+                    Offres & Prestations
+                </span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-6">
+                Des solutions sur-mesure pour votre <span class="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">projet</span>.
+            </h2>
+            <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+                Des tarifs clairs et des prestations adaptées à vos besoins en développement web et production visuelle.
+            </p>
+        </div>
+
+        <!-- Ces boutons font changer la scène et les prestations visibles sans altérer les cartes. -->
+        <div class="wv-service-filters" role="group" aria-label="Choisir un univers de prestations">
+            <button class="wv-service-filter is-active" type="button" data-service-filter="all" aria-pressed="true">Tout</button>
+            <button class="wv-service-filter" type="button" data-service-filter="web" aria-pressed="false">Web</button>
+            <button class="wv-service-filter" type="button" data-service-filter="media" aria-pressed="false">Vidéo &amp; photo</button>
+            <button class="wv-service-filter" type="button" data-service-filter="pack" aria-pressed="false">Pack</button>
+        </div>
+        <!-- Indique le geste disponible sans ajouter de texte commercial. -->
+        <p class="wv-service-instruction">Le prix peut être plus bas ou plus élevé selon votre projet.</p> <!-- Précise que les montants affichés restent indicatifs et dépendent du projet. -->
+        <!-- Le compteur confirme immédiatement le nombre de prestations après chaque sélection tactile. -->
+        <p id="wv-service-feedback" class="wv-service-feedback" aria-live="polite">8 prestations affichées</p>
+        <!-- Chaque prestation garde son contenu ; son verso reprend son action existante. -->
+        <div class="wv-service-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <div class="wv-service-card h-full" data-service-category="web"><div class="h-full p-8 rounded-3xl bg-brandCard/40 border border-white/10 backdrop-blur-xl flex flex-col justify-between hover:border-blue-500/30 transition-all duration-300"><div><div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6 text-xl"><i class="fa-solid fa-globe"></i></div><h3 class="text-xl font-bold text-white mb-2">Site Vitrine</h3><p class="text-xs text-gray-400 mb-6 leading-relaxed">Parfait pour présenter votre entreprise, vos services et booster votre crédibilité en ligne.</p><div class="text-2xl font-black text-white mb-6">150.000 <span class="text-sm font-medium text-blue-400">FCFA</span></div><ul class="space-y-3 text-xs text-gray-300 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Design 100% Responsive</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Optimisation SEO de base</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Formulaire de contact</li></ul></div><a href="#contact" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-xs transition-all">Commandez ce service</a></div></div>
+            <div data-delay="120" class="wv-service-card h-full" data-service-category="web"><div class="relative h-full p-8 rounded-3xl bg-brandCard/90 border-2 border-blue-500/80 backdrop-blur-xl flex flex-col justify-between shadow-2xl shadow-blue-500/20 card-glow-pulse lg:-translate-y-2"><div class="absolute top-0 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-brandYellow text-sm font-bold text-black shadow-lg shadow-blue-500/40 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-black"></span>FORMULE COMPLÈTE</div><div><div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 to-purple-500 text-white flex items-center justify-center mb-6 text-xl shadow-lg shadow-blue-500/30"><i class="fa-solid fa-layer-group"></i></div><h3 class="text-xl font-bold text-white mb-2">Site Pro &amp; Sur-Mesure</h3><p class="text-xs text-gray-300 mb-6 leading-relaxed">Solution complète intégrant des fonctionnalités avancées, des animations fluides et un design unique.</p><div class="text-2xl font-black text-white mb-6">350.000 <span class="text-sm font-medium text-blue-400">FCFA</span></div><ul class="space-y-3 text-xs text-gray-200 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Animations fluides &amp; Canvas</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Architecture multi-pages / SPA</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Intégration Médias HD &amp; Vidéos</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Support &amp; Maintenance offerts</li></ul></div><a href="#contact" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-center text-xs shadow-lg shadow-blue-500/30 hover:opacity-90 transition-all">Lancer ce projet</a></div></div>
+            <div data-delay="240" class="wv-service-card h-full" data-service-category="web"><div class="h-full p-8 rounded-3xl bg-brandCard/40 border border-white/10 backdrop-blur-xl flex flex-col justify-between hover:border-purple-500/30 transition-all duration-300"><div><div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6 text-xl"><i class="fa-solid fa-cart-shopping"></i></div><h3 class="text-xl font-bold text-white mb-2">E-Commerce &amp; Web App</h3><p class="text-xs text-gray-400 mb-6 leading-relaxed">Boutique en ligne dynamique avec gestion de catalogue, panier et paiements sécurisés.</p><div class="text-2xl font-black text-white mb-6"><span class="text-sm text-gray-400 font-normal">Sur devis</span></div><ul class="space-y-3 text-xs text-gray-300 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Catalogue produits interactif</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Paiement Mobile Money &amp; Carte</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Panneau d'administration</li></ul></div><a href="#contact" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-xs transition-all">Demander un devis</a></div></div>
+            <div class="wv-service-card h-full" data-service-category="web" data-estimate-action="Redonner vie à mon projet"><div class="h-full p-8 rounded-3xl bg-brandCard/40 border border-white/10 backdrop-blur-xl flex flex-col justify-between hover:border-purple-500/30 transition-all duration-300"><div><div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6 text-xl"><i class="fa-solid fa-arrows-rotate"></i></div><h3 class="text-xl font-bold text-white mb-2">Refonte &amp; Modernisation</h3><p class="text-sm text-gray-400 mb-6 leading-relaxed">Votre projet est ancien et a besoin de retrouver de la vie ? Nous le repensons pour le rendre plus moderne, plus clair et plus agréable à parcourir.</p><div class="text-2xl font-black text-white mb-6">Selon l'existant</div><ul class="space-y-3 text-sm text-gray-300 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Version téléphone repensée</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Style immersif : animations et effets sur mesure</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Site plus clair et plus rapide</li></ul></div><a href="#contact" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-sm transition-all">Redonner vie à mon projet</a></div></div>
+            <div class="wv-service-card h-full" data-service-category="web" data-estimate-action="Sécuriser mon site"><div class="h-full p-8 rounded-3xl bg-brandCard/40 border border-white/10 backdrop-blur-xl flex flex-col justify-between hover:border-purple-500/30 transition-all duration-300"><div><div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6 text-xl"><i class="fa-solid fa-shield-halved"></i></div><h3 class="text-xl font-bold text-white mb-2">Sécurité &amp; Évolution</h3><p class="text-sm text-gray-400 mb-6 leading-relaxed">Votre site est en ligne ? Gardez-le protégé et à jour, et faites-le grandir selon vos besoins.</p><div class="text-2xl font-black text-white mb-6"><span class="text-sm text-gray-400 font-normal">Sur devis</span></div><ul class="space-y-3 text-sm text-gray-300 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Audit : erreurs, lenteurs, points faibles</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Corrections et améliorations</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Nouvelles pages ou nouvelles fonctions</li></ul></div><a href="#contact" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-sm transition-all">Sécuriser mon site</a></div></div>
+            <div class="wv-service-card h-full" data-service-category="media"><div class="h-full p-8 rounded-3xl bg-brandCard/40 border border-white/10 backdrop-blur-xl flex flex-col justify-between hover:border-purple-500/30 transition-all duration-300"><div><div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6 text-xl"><i class="fa-solid fa-video"></i></div><h3 class="text-xl font-bold text-white mb-2">Cadrage &amp; Montage Vidéo</h3><p class="text-xs text-gray-400 mb-6 leading-relaxed">Tournage professionnel 4K, montage dynamique, effets visuels et étalonnage couleur.</p><div class="text-2xl font-black text-white mb-6">100.000 <span class="text-sm font-medium text-purple-400">FCFA</span></div><ul class="space-y-3 text-xs text-gray-300 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Prise de vue 4K Pro</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Montage &amp; Sound Design</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Format Réseaux / Cinema</li></ul></div><a href="#contact" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-xs transition-all">Réserver une session</a></div></div>
+            <div data-delay="120" class="wv-service-card h-full" data-service-category="media"><div class="h-full p-8 rounded-3xl bg-brandCard/40 border border-white/10 backdrop-blur-xl flex flex-col justify-between hover:border-pink-500/30 transition-all duration-300"><div><div class="w-12 h-12 rounded-2xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-6 text-xl"><i class="fa-solid fa-camera"></i></div><h3 class="text-xl font-bold text-white mb-2">Photographie &amp; Retouche</h3><p class="text-xs text-gray-400 mb-6 leading-relaxed">Reportages événementiels, portraits d'entreprise, shootings et retouche HD sur-mesure.</p><div class="text-2xl font-black text-white mb-6">75.000 <span class="text-sm font-medium text-pink-400">FCFA</span></div><ul class="space-y-3 text-xs text-gray-300 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-pink-400"></i> Shooting Événement / Portrait</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-pink-400"></i> Traitement &amp; Retouche HD</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-pink-400"></i> Galerie numérique privée</li></ul></div><a href="#contact" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-xs transition-all">Réserver un shooting</a></div></div>
+            <div data-delay="240" class="wv-service-card h-full" data-service-category="pack"><div class="h-full p-8 rounded-3xl bg-brandCard/40 border border-white/10 backdrop-blur-xl flex flex-col justify-between hover:border-blue-500/30 transition-all duration-300"><div><div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 to-pink-500 text-white flex items-center justify-center mb-6 text-xl"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3 class="text-xl font-bold text-white mb-2">Offre Web &amp; Média</h3><p class="text-xs text-gray-400 mb-6 leading-relaxed">Création complète de votre site web combinée à la production de vos contenus photos &amp; vidéos.</p><div class="text-2xl font-black text-white mb-6">Offre globale</div><ul class="space-y-3 text-xs text-gray-300 mb-8"><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Site web Pro complet</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Vidéo de présentation / Clip</li><li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Photos officielles HD</li></ul></div><a href="#contact" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center text-xs transition-all">Lancer le Pack 360°</a></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4 : CONTACT & DEVIS INTERACTIF -->
+
+<section id="contact" class="contact-section reveal">
+    <div class="contact-container">
+        <div class="contact-header">
+            <h2>Contact</h2> <!-- Garde uniquement le titre de la section. -->
+        </div>
+
+        <!-- Formulaire : sans data-recipient = routage intelligent selon le choix du client -->
+        <form id="whatsapp-contact-form" class="contact-form">
+
+            <!-- fieldset + legend : groupe de choix correctement annoncé par les lecteurs d'écran -->
+            <fieldset class="form-group services-fieldset">
+                <legend class="group-label">Besoin</legend> <!-- Réduit la question au libellé nécessaire. -->
+                <div class="services-selector">
+
+                    <!-- data-service = clé lue par le JS pour décider du destinataire (plus fiable que le texte de value) -->
+                    <label class="service-pill">
+                        <input type="radio" name="project_type" value="Développement Web" data-service="web" checked>
+                        <span><i class="fa-solid fa-code"></i> Développement Web</span>
+                    </label>
+                    <label class="service-pill">
+                        <input type="radio" name="project_type" value="Production Vidéo & Photographie" data-service="media">
+                        <span><i class="fa-solid fa-camera-retro"></i> Vidéo & Photo</span>
+                    </label>
+                    <label class="service-pill">
+                        <input type="radio" name="project_type" value="Pack Complet (Web + Vidéo/Photo)" data-service="pack">
+                <span><i class="fa-solid fa-bolt"></i> Offre Web &amp; Média</span>
+                    </label>
+                    <label class="service-pill">
+                        <input type="radio" name="project_type" value="Autre / Demande d'information" data-service="other">
+                        <span><i class="fa-solid fa-circle-info"></i> Autre demande</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="user_name">Nom *</label> <!-- Conserve seulement l’identité nécessaire au contact. -->
+                    <input type="text" id="user_name" autocomplete="name" required> <!-- Retire l’exemple de saisie devenu superflu. -->
+                </div>
+                <div class="input-group">
+                    <label for="user_phone">Téléphone *</label> <!-- Garde le seul libellé requis pour rappeler ou répondre. -->
+                    <!-- inputmode="tel" : clavier numérique sur mobile -->
+                    <input type="tel" id="user_phone" autocomplete="tel" inputmode="tel" required> <!-- Conserve le clavier téléphone sans exemple de numéro. -->
+                </div>
+            </div>
+
+            <details class="contact-extra"> <!-- Range les informations facultatives dans un volet replié pour raccourcir le formulaire. -->
+                <summary>Ajouter des détails</summary> <!-- Garde une commande native, accessible au clavier et au toucher. -->
+                <div class="contact-extra-fields"> <!-- Regroupe les champs facultatifs sous le résumé. -->
+                    <div class="form-grid"> <!-- Conserve la grille existante pour les informations secondaires. -->
+                        <div class="input-group"> <!-- Garde l’adresse email facultative. -->
+                            <label for="user_email">Email</label> <!-- Réduit le libellé facultatif à l’essentiel. -->
+                            <input type="email" id="user_email" autocomplete="email"> <!-- Préserve l’identifiant lu par le message WhatsApp sans exemple. -->
+                        </div> <!-- Termine le champ email. -->
+                        <div class="input-group"> <!-- Garde le budget en option. -->
+                            <label for="user_budget">Budget</label> <!-- Raccourcit le libellé du champ facultatif. -->
+                            <select id="user_budget"> <!-- Préserve l’identifiant et les choix de budget existants. -->
+                                <option value="Non précisé">Non précisé</option> <!-- Garde une option neutre sans consigne supplémentaire. -->
+                                <option value="Moins de 200.000 FCFA">Moins de 200.000 FCFA</option> <!-- Garde la première fourchette existante. -->
+                                <option value="200.000 FCFA - 500.000 FCFA">200.000 FCFA - 500.000 FCFA</option> <!-- Garde la deuxième fourchette existante. -->
+                                <option value="500.000 FCFA - 1.000.000 FCFA">500.000 FCFA - 1.000.000 FCFA</option> <!-- Garde la troisième fourchette existante. -->
+                                <option value="Plus de 1.000.000 FCFA">Plus de 1.000.000 FCFA / Sur-mesure</option> <!-- Garde la dernière fourchette existante. -->
+                                <option value="Autre montant (précisé dans le message)">Autre montant (je précise dans le message)</option> <!-- Garde l’option de montant libre. -->
+                            </select> <!-- Termine le choix de budget. -->
+                        </div> <!-- Termine le champ budget. -->
+                    </div> <!-- Termine la ligne des détails secondaires. -->
+                    <div class="input-group full-width"> <!-- Laisse la description facultative dans le volet. -->
+                        <label for="user_message">Description</label> <!-- Raccourcit le libellé de la description facultative. -->
+                        <textarea id="user_message" rows="3"></textarea> <!-- Préserve l’identifiant WhatsApp et retire la consigne longue. -->
+                    </div> <!-- Termine le champ de description. -->
+                </div> <!-- Termine le groupe des détails facultatifs. -->
+            </details> <!-- Termine le volet replié sans modifier la logique des champs. -->
+
+            <button type="submit" class="whatsapp-submit-btn magnetic-btn">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Envoyer sur WhatsApp</span> <!-- Affiche une action courte sans répéter le destinataire. -->
+            </button>
+        </form>
+    </div>
+</section>
+
+    <div class="wv-page-progress" role="progressbar" aria-label="Progression sur la page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <a class="wv-back-to-top" href="#accueil" aria-label="Retour en haut de page" title="Retour en haut de page"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+
+<!-- FOOTER GLOBAL -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-top">
+            <!-- Bloc Marque / Vision -->
+            <div class="footer-brand">
+                <img src="assets/brand/icone-webvision.svg" alt="Symbole Webvision" width="48" height="48" loading="lazy">
+            </div>
+
+            <!-- Liens de navigation rapide -->
+            <div class="footer-links">
+                <details class="footer-nav-details">
+                    <summary>Navigation</summary>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#realisations">Réalisations</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="portfolio-media.html">Portfolio Média</a></li>
+                        <li><a href="#contact">Contact & Devis</a></li>
+                    </ul>
+                </details>
+            </div>
+
+            <!-- Réseaux sociaux / Contact direct -->
+            <div class="footer-social">
+                <h4>Suivez-nous</h4>
+                <div class="social-icons">
+                    <a href="#" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Webvision. Tous droits réservés. Conçu avec exigence et précision.</p>
+            <div class="footer-legal">
+                <a href="#">Mentions légales</a>
+                <a href="#">Politique de confidentialité</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- GSAP local anime la profondeur de la scène sans ajouter de requête externe. -->
+    <script src="js/vendor/gsap/gsap.min.js"></script>
+    <script src="js/vendor/gsap/ScrollTrigger.min.js"></script>
+    <!-- Fichier JavaScript Externe -->
+    <script src="js/main.js"></script>
+</body>
+</html>

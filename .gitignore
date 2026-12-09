@@ -1,0 +1,23 @@
+# Dépendances et fichiers temporaires de développement.
+node_modules/
+src/
+scripts/
+package.json
+package-lock.json
+tailwind.*.config.js
+AGENTS.md
+
+# Instructions, outils locaux et fichiers d’identité sources non destinés à la publication.
+.agents/
+_outils/
+identite/
+identite-webvision.zip
+archives-videos-originaux/
+assets/videos/originaux/
+
+# Fichiers locaux ou secrets qui ne doivent pas rejoindre le dépôt distant.
+.env
+.env.*
+*.log
+Thumbs.db
+desktop.ini

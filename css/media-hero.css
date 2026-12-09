@@ -1,0 +1,61 @@
+/* Pose une photo locale de tournage derrière le texte du hero sans remplacer le cadre réservé. */
+html:has(#mc-hero) #mc-hero {
+    position: relative; /* Sert de repère à la couche photo animée sans déplacer le contenu. */
+    isolation: isolate; /* Garde la photo derrière le voile et les éléments du hero. */
+    background-color: var(--site-bg); /* Conserve un fond noir quand l’image n’est pas encore chargée. */
+    background-image: none; /* Réserve l’image à une couche indépendante pour pouvoir la faire fondre. */
+}
+
+/* Fait apparaître la photo de fond en fondu doux, sans translation ni zoom. */
+html:has(#mc-hero) #mc-hero::before {
+    position: absolute; /* Place le décor dans le hero sans modifier sa mise en page. */
+    inset: 0; /* Étend la couche photo sur toute la surface du hero. */
+    z-index: -1; /* Maintient la photo derrière le voile et le contenu. */
+    content: ""; /* Crée la couche décorative sans ajouter de balisage HTML. */
+    background-image:
+        linear-gradient(90deg, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.56) 48%, rgb(0 0 0 / 0.72) 100%), /* Protège le contraste du texte et du bouton. */
+        radial-gradient(ellipse at 78% 38%, color-mix(in srgb, var(--site-purple) 25%, transparent), transparent 66%), /* Ajoute une lueur violette discrète. */
+        url("../assets/image/media-hero-film-set.webp"); /* Utilise la nouvelle photo de plateau choisie pour la page Média. */
+    background-position: center, center, center; /* Aligne les trois couches sur la même scène. */
+    background-size: cover; /* Remplit le hero sans déformer la photo. */
+    opacity: 0; /* Évite que la photo surgisse avant son fondu. */
+    animation: mcHeroBackgroundFade 1500ms ease-in-out 80ms both; /* Révèle doucement le décor au rechargement. */
+}
+
+/* Termine le fondu d’entrée de la photo sans effet de mouvement. */
+@keyframes mcHeroBackgroundFade { /* Définit les deux états d’opacité du décor. */
+    from { opacity: 0; } /* Commence sur le fond noir du hero. */
+    to { opacity: 1; } /* Termine sur la photo pleinement visible. */
+} /* Termine l’animation de fond. */
+
+/* Laisse la scène de fond transparaître dans le cadre vide en attendant la vraie photo média. */
+html:has(#mc-hero) #mc-frame > .relative {
+    background-color: rgb(8 8 13 / 0.58); /* Garde le cadre sombre tout en révélant légèrement l’image derrière. */
+    backdrop-filter: blur(3px); /* Adoucit la scène derrière le placeholder. */
+}
+
+/* Révèle les deux lignes de l’accroche média comme celles du hero index. */
+@keyframes mcHeroTextFade { /* Définit le même fondu doux sans déplacement que sur l’index. */
+    from { opacity: 0; } /* Commence en transparence. */
+    to { opacity: 1; } /* Termine pleinement visible. */
+} /* Termine l’animation du texte média. */
+
+/* Anime uniquement les deux lignes d’accroche ; le reste du contenu reste fixe. */
+html.js:has(#mc-hero) #mc-hero h1 > span:first-child { opacity: 0; animation: mcHeroTextFade 1300ms ease-in-out 120ms both; } /* Révèle d’abord « Capturer l'instant ». */
+html.js:has(#mc-hero) #mc-hero h1 > span:last-child { opacity: 0; animation: mcHeroTextFade 1300ms ease-in-out 420ms both; } /* Révèle ensuite « Sublimer votre image ». */
+
+/* Rend le texte visible sans délai lorsque la préférence de mouvement réduit est active. */
+@media (prefers-reduced-motion: reduce) { /* Suit les réglages d’accessibilité du système. */
+    html:has(#mc-hero) #mc-hero::before { animation: none; opacity: 1; } /* Affiche directement le décor quand les animations sont réduites. */
+    html.js:has(#mc-hero) #mc-hero h1 > span { animation: none; opacity: 1; } /* Affiche immédiatement les deux lignes si le mouvement est réduit. */
+} /* Termine l’exception de mouvement réduit. */
+
+/* Garde une lecture confortable sur téléphone où le hero empile le texte et son cadre. */
+@media (max-width: 767px) {
+    html:has(#mc-hero) #mc-hero {
+        background-position: center; /* Garde le fond mobile centré sans modifier le cadrage à l’animation. */
+    }
+    html:has(#mc-hero) #mc-hero::before {
+        background-position: center, center, 58% center; /* Place la scène de tournage au mieux dans le recadrage mobile. */
+    }
+}

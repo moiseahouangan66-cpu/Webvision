@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBVISION Média - Cadrage, Montage &amp; Photographie</title>
+    <link rel="icon" href="favicon-media.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-media.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon-media.png">
+    <!-- Indique au CSS que le JS fonctionne : sans lui, le contenu reste visible -->
+    <script> /* Active les comportements progressifs de la page Média. */
+        document.documentElement.classList.add('js'); /* Signale que les scripts de la page sont actifs. */
+        try { /* Protège la lecture de la destination si le stockage de session est bloqué. */
+            if (sessionStorage.getItem('wvTransitionTarget') === 'media') { /* Détecte l’arrivée depuis l’index pour ouvrir l’iris sur Média. */
+                document.documentElement.classList.add('wv-page-arriving'); /* Affiche l’iris fermé avant le premier rendu de Média. */
+                sessionStorage.removeItem('wvTransitionTarget'); /* Consomme l’indication pour éviter une répétition au rechargement. */
+            } /* Termine la détection d’arrivée depuis l’index. */
+        } catch (error) { /* Affiche Média normalement si le navigateur bloque le stockage. */
+            document.documentElement.classList.remove('wv-page-arriving'); /* Évite de masquer la galerie en cas d’erreur. */
+        } /* Termine la lecture sécurisée de la destination. */
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="css/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/tailwind-media.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/media-hero.css">
+</head>
+<body class="bg-brandDark text-gray-100 font-sans selection:bg-brandYellow selection:text-black overflow-x-hidden min-h-screen">
+    <!-- Iris unique utilisé par les deux navigations entre Média et l’index. -->
+    <div class="wv-page-transition" aria-hidden="true"></div>
+
+    <!-- Grain de pellicule (décoratif) -->
+    <div class="mc-grain" aria-hidden="true"></div>
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brandDark/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="assets/brand/logo-webvision-media.svg" alt="Webvision Média" height="32">
+            </a>
+            <a href="index.html" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-brandGreen hover:text-black border border-white/10 text-xs font-bold tracking-wide transition-all duration-300 flex items-center gap-2 group">
+                <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                <span>Retour à l'Accueil</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO CINÉMA ==================== -->
+    <!-- Pas de reveal sur le hero : il doit s'afficher immédiatement -->
+    <section id="mc-hero" class="relative min-h-screen pt-40 pb-24 flex items-center overflow-hidden">
+
+        <div class="mc-hero-shade"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Texte -->
+            <div class="lg:col-span-7">
+                <p class="mc-eyebrow mb-6">Pôle Audiovisuel &amp; Photographie</p>
+
+                <h1 class="font-display uppercase text-white leading-[0.98] text-[clamp(2.2rem,6.6vw,5.5rem)] mb-6">
+                    <span class="block">Capturer l'instant,</span>
+                    <span class="block mc-shine">Sublimer votre image.</span>
+                </h1>
+
+                <p class="text-gray-400 text-base sm:text-lg max-w-xl mb-8 leading-relaxed">
+                    Cadrage vidéo, montage dynamique et photographie haut de gamme.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                    <a href="#galerie-media" class="px-8 py-4 rounded-xl bg-brandGreen text-black font-extrabold text-sm uppercase tracking-wider hover:opacity-90 transition-all shadow-xl shadow-brandGreen/20 flex items-center justify-center gap-3 group">
+                        <span>Voir les réalisations</span>
+                        <i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                    </a>
+                    <a href="#contact-media" class="px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm flex items-center justify-center gap-3 transition-all">
+                        <span>Demander un devis</span>
+                        <i class="fa-brands fa-whatsapp text-brandGreen"></i>
+                    </a>
+                </div>
+
+                <!-- Chiffres clés -->
+                <div class="grid grid-cols-3 gap-3 max-w-md mc-hero-stats">
+                    <div class="mc-stat"><div class="font-display text-2xl sm:text-3xl text-white">+<span data-count="15">15</span></div><div class="text-[13px] text-gray-400 mt-1">Projets &amp; tournages</div></div>
+                    <div class="mc-stat"><div class="font-display text-2xl sm:text-3xl text-white"><span data-count="4">4</span>K</div><div class="text-[13px] text-gray-400 mt-1">Qualité de tournage</div></div>
+                    <div class="mc-stat"><div class="font-display text-2xl sm:text-3xl text-brandAmber"><span data-count="100">100</span>%</div><div class="text-[13px] text-gray-400 mt-1">Sur-mesure</div></div>
+                </div>
+            </div>
+
+            <!-- Photo dans un viseur -->
+            <div class="lg:col-span-5 w-full max-w-md mx-auto">
+                <div id="mc-frame" class="mc-frame">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-brandCard shadow-2xl shadow-brandGreen/20 h-[440px]">
+                        <div class="absolute inset-0 flex items-center justify-center text-sm text-gray-300" role="img" aria-label="Photo média à fournir">
+                            [Photo à fournir]
+                        </div>
+                        <!-- Badge circulaire animé (classe animate-spin-slow définie dans style.css) -->
+                        <div class="absolute top-4 right-4 w-20 h-20 rounded-full bg-brandDark/90 border border-brandAmber/50 flex items-center justify-center p-1 shadow-xl animate-spin-slow">
+                            <span class="text-[9px] font-bold tracking-widest text-brandAmber uppercase text-center">● EXPLORE ● MÉDIA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicateur de défilement -->
+        <a href="#galerie-media" class="absolute bottom-14 left-1/2 -translate-x-1/2 z-10 hidden md:block" aria-label="Descendre vers les réalisations"><div class="mc-scroll-cue"></div></a>
+    </section>
+
+    <!-- Bande défilante des services -->
+    <div class="reveal mc-marquee-wrap py-5 bg-brandGreen/10 border-b border-brandGreen/20 overflow-hidden whitespace-nowrap relative z-10">
+        <div class="mc-marquee-track text-brandGreen font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+            <span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-video text-brandAmber"></i> CADRAGE 4K &amp; CINÉMATOGRAPHIE</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-film text-brandAmber"></i> MONTAGE DYNAMIQUE &amp; ÉTALONNAGE</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-camera text-brandAmber"></i> PHOTOGRAPHIE HD &amp; SHOOTING</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-clapperboard text-brandAmber"></i> CLIPS &amp; SPOTS PUBLICITAIRES</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-dumbbell text-brandAmber"></i> FITNESS &amp; ACTION</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-users text-brandAmber"></i> ÉVÉNEMENTIEL &amp; RÉUNIONS</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-video text-brandAmber"></i> CADRAGE 4K &amp; CINÉMATOGRAPHIE</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-film text-brandAmber"></i> MONTAGE DYNAMIQUE &amp; ÉTALONNAGE</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-camera text-brandAmber"></i> PHOTOGRAPHIE HD &amp; SHOOTING</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-clapperboard text-brandAmber"></i> CLIPS &amp; SPOTS PUBLICITAIRES</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-dumbbell text-brandAmber"></i> FITNESS &amp; ACTION</span><span class="inline-flex items-center gap-3 mr-10"><i class="fa-solid fa-users text-brandAmber"></i> ÉVÉNEMENTIEL &amp; RÉUNIONS</span>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION GALERIE & RÉALISATIONS ==================== -->
+    <section id="galerie-media" class="relative py-24 bg-brandDark overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-brandGreen/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-brandAmber/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+            <div class="reveal max-w-3xl mb-12">
+                <p class="mc-eyebrow mb-4">Scène 02 — Réalisations</p>
+                <h2 class="mc-title mb-5">Nos réalisations <span class="text-brandGreen">vidéo &amp; photo</span></h2>
+                <p class="text-gray-400 text-sm sm:text-base max-w-xl">
+                    Explorez nos travaux classés par catégorie : pubs, tournages de fitness, événements et shootings professionnels.
+                </p>
+            </div>
+
+            <!-- Filtres (classes et data-filter inchangés : main-media.js les pilote) -->
+            <div class="reveal flex flex-wrap gap-2 sm:gap-3 mb-12">
+                <button class="filter-btn active px-4 py-3 rounded-full bg-brandGreen text-black text-sm font-bold transition-all duration-300 shadow-lg shadow-brandGreen/20" data-filter="all" aria-pressed="true">Tous les projets</button>
+                <button class="filter-btn px-4 py-3 rounded-full bg-brandCard text-gray-300 hover:text-white border border-white/10 text-sm font-bold transition-all duration-300" data-filter="pub" aria-pressed="false">Vidéos Pub / Marque</button>
+                <button class="filter-btn px-4 py-3 rounded-full bg-brandCard text-gray-300 hover:text-white border border-white/10 text-sm font-bold transition-all duration-300" data-filter="fitness" aria-pressed="false">Fitness &amp; Action</button>
+                <button class="filter-btn px-4 py-3 rounded-full bg-brandCard text-gray-300 hover:text-white border border-white/10 text-sm font-bold transition-all duration-300" data-filter="evenement" aria-pressed="false">Événementiel &amp; Réunion</button>
+                <button class="filter-btn px-4 py-3 rounded-full bg-brandCard text-gray-300 hover:text-white border border-white/10 text-sm font-bold transition-all duration-300" data-filter="photo" aria-pressed="false">Photographie HD</button>
+            </div>
+
+            <!-- Grille des médias (id conservé) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="media-grid">
+
+            <!-- Projet 01 : Vidéo Pub -->
+            <article class="reveal media-item media-video-card" data-category="pub" data-media-type="video">
+                <div class="media-video-visual">
+                    <img src="assets/image/video-thumbnails/hotel-maison-rouge-cotonou.webp" alt="Début de la vidéo Hôtel Maison Rouge, Cotonou" width="900" height="1600" loading="lazy" class="media-video-image">
+                    <span class="mc-tag">Vidéo Pub</span>
+                    <button type="button" class="media-video-play" aria-label="Lire la vidéo Hôtel Maison Rouge" onclick="openProjectModal('assets/videos/compresse/hotel-maison-rouge-cotonou-fi.mp4', 'Hôtel Maison Rouge — Cotonou')"><span class="media-video-play-mark"><i class="fa-solid fa-play"></i></span></button>
+                </div>
+                <div class="media-video-copy">
+                    <h3>Hôtel Maison Rouge — Cotonou</h3>
+                </div>
+            </article>
+
+            <!-- Projet 02 : déposer plus tard la vidéo compressée attendue dans assets/videos/compresse/teaser-projet-2.mp4. -->
+            <article class="reveal media-item media-video-card" data-category="fitness" data-media-type="video" data-delay="120">
+                <div class="media-video-visual media-video-visual-fitness" aria-hidden="true"></div>
+                <span class="mc-tag">Fitness &amp; Action</span>
+                <button type="button" class="media-video-play" aria-label="Lire la vidéo Fitness" title="La vidéo sera ajoutée ici" disabled><span class="media-video-play-mark"><i class="fa-solid fa-play"></i></span></button>
+                <div class="media-video-copy">
+                    <h3>Clip de motivation &amp; entraînement fitness</h3>
+                    <span class="media-video-pending">Vidéo à intégrer</span>
+                </div>
+            </article>
+
+            <!-- Emplacement temporaire pour la deuxième réalisation Fitness, à remplacer avec les médias fournis. -->
+            <article class="reveal media-item media-video-card" data-category="fitness" data-media-type="video" data-delay="180">
+                <div class="media-video-visual media-video-visual-fitness" aria-hidden="true"></div>
+                <span class="mc-tag">Fitness &amp; Action</span>
+                <button type="button" class="media-video-play" aria-label="Vidéo Fitness à intégrer" title="La vidéo sera ajoutée ici" disabled><span class="media-video-play-mark"><i class="fa-solid fa-play"></i></span></button>
+                <div class="media-video-copy">
+                    <h3>[Titre du projet]</h3>
+                    <span class="media-video-pending">Vidéo à intégrer</span>
+                </div>
+            </article>
+
+            <!-- Projet 03 : Événementiel -->
+            <article class="reveal media-item media-video-card" data-category="evenement" data-media-type="video" data-delay="240">
+                <div class="media-video-visual">
+                    <img src="assets/image/video-thumbnails/teaser-projet-3.webp" alt="Début de la vidéo de réunion et conférence" width="900" height="1600" loading="lazy" class="media-video-image">
+                    <span class="mc-tag">Événementiel</span>
+                    <button type="button" class="media-video-play" aria-label="Lire la vidéo événementielle" onclick="openProjectModal('assets/videos/compresse/teaser-projet-3.mp4', 'Couverture vidéo d\'une réunion & conférence pro')"><span class="media-video-play-mark"><i class="fa-solid fa-play"></i></span></button>
+                </div>
+                <div class="media-video-copy">
+                    <h3>Couverture vidéo d'une réunion &amp; conférence pro</h3>
+                </div>
+            </article>
+
+            <!-- Emplacement temporaire pour la deuxième réalisation Événementiel, à remplacer avec les médias fournis. -->
+            <article class="reveal media-item media-video-card" data-category="evenement" data-media-type="video" data-delay="300">
+                <div class="media-video-visual media-video-visual-fitness" aria-hidden="true"></div>
+                <span class="mc-tag">Événementiel</span>
+                <button type="button" class="media-video-play" aria-label="Vidéo événementielle à intégrer" title="La vidéo sera ajoutée ici" disabled><span class="media-video-play-mark"><i class="fa-solid fa-play"></i></span></button>
+                <div class="media-video-copy">
+                    <h3>[Titre du projet]</h3>
+                    <span class="media-video-pending">Vidéo à intégrer</span>
+                </div>
+            </article>
+
+            <!-- Projet 04 : Photographie HD -->
+            <article class="reveal media-item media-photo-card" data-category="photo">
+                <img src="assets/image/projet1/WhatsApp%20Image%202026-12-05%20at%2005.01.29%20(1).jpeg" alt="Shooting photo — ouvrir la galerie portrait" loading="lazy" class="media-photo-image">
+                <h3 class="media-photo-title">Séance de shooting portrait mode &amp; artistique</h3>
+                <button type="button" class="media-photo-open" aria-label="Ouvrir la galerie photo du projet 1" onclick="openProjectModal('projet-shooting-1')"><span class="media-photo-open-mark"><i class="fa-solid fa-expand"></i></span></button>
+            </article>
+
+            <!-- Projet 05 : Photographie HD -->
+            <article class="reveal media-item media-photo-card" data-category="photo" data-delay="120">
+                <img src="assets/image/projet2/WhatsApp%20Image%202026-12-05%20at%2005.01.30.jpeg" alt="Couverture du projet photo 2" loading="lazy" class="media-photo-image">
+                <h3 class="media-photo-title">[Titre du projet]</h3>
+                <button type="button" class="media-photo-open" aria-label="Ouvrir la galerie photo du projet 2" onclick="openProjectModal('projet-shooting-2')"><span class="media-photo-open-mark"><i class="fa-solid fa-expand"></i></span></button>
+            </article>
+
+            <!-- Projet 06 : troisième galerie photo reliée aux images reçues dans assets/image/projet3/. -->
+            <article class="reveal media-item media-photo-card" data-category="photo" data-delay="180">
+                <img src="assets/image/projet3/WhatsApp%20Image%202026-12-05%20at%2005.01.28%20-%20Copie.jpeg" alt="Couverture du projet photo 3" loading="lazy" class="media-photo-image">
+                <h3 class="media-photo-title">[Titre du projet]</h3>
+                <button type="button" class="media-photo-open" aria-label="Ouvrir la galerie photo du projet 3" onclick="openProjectModal('projet-shooting-3')"><span class="media-photo-open-mark"><i class="fa-solid fa-expand"></i></span></button>
+            </article>
+
+            <!-- Projet 06 : Vidéo Pub -->
+            <article class="reveal media-item media-video-card" data-category="pub" data-media-type="video" data-delay="240">
+                <div class="media-video-visual">
+                    <img src="assets/image/video-thumbnails/teaser-projet-6.webp" alt="Début de la vidéo de présentation automobile" width="900" height="506" loading="lazy" class="media-video-image">
+                    <span class="mc-tag">Vidéo Pub</span>
+                    <button type="button" class="media-video-play" aria-label="Lire la vidéo automobile" onclick="openProjectModal('assets/videos/compresse/teaser-projet-6.mp4', 'Présentation promotionnelle Auto-mobile')"><span class="media-video-play-mark"><i class="fa-solid fa-play"></i></span></button>
+                </div>
+                <div class="media-video-copy">
+                    <h3>Présentation promotionnelle Auto-mobile</h3>
+                </div>
+            </article>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="mc-perf" aria-hidden="true"></div>
+
+<!-- ==================== MODALE VIDÉO LOCALE ET GALERIE PHOTO ==================== -->
+    <div id="media-modal" class="fixed inset-0 z-50 bg-brandDark/95 backdrop-blur-2xl hidden flex flex-col justify-center items-center p-4 sm:p-8 opacity-0 transition-opacity duration-300">
+
+        <button id="close-modal" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-brandGreen hover:text-black text-white flex items-center justify-center text-xl transition-all z-50" aria-label="Fermer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="relative w-full max-w-5xl h-[65vh] flex items-center justify-center bg-black/40 rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+
+            <div id="modal-video-container" class="w-full h-full hidden flex flex-col items-center justify-center gap-4">
+                <video id="modal-video-player" class="w-full max-h-[50vh] object-contain rounded-2xl" controls autoplay playsinline preload="metadata">
+                    <source src="" type="video/mp4">
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+                <h3 id="modal-project-title" class="text-xl font-bold text-white"></h3>
+            </div>
+
+            <div id="modal-photo-container" class="w-full h-full hidden flex items-center justify-center relative">
+                <img id="modal-next-img" src="" alt="" aria-hidden="true" class="absolute inset-0 z-10 w-full h-full object-contain pointer-events-none opacity-0">
+                <img id="modal-active-img" src="" alt="Photo active du projet" draggable="false" class="relative z-20 w-full h-full object-contain transition-all duration-300">
+                <button id="prev-photo" class="absolute left-4 top-1/2 z-30 -translate-y-1/2 w-12 h-12 rounded-full bg-brandDark/80 hover:bg-brandGreen hover:text-black text-white border border-white/10 flex items-center justify-center transition-all shadow-lg" aria-label="Photo précédente">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="next-photo" class="absolute right-4 top-1/2 z-30 -translate-y-1/2 w-12 h-12 rounded-full bg-brandDark/80 hover:bg-brandGreen hover:text-black text-white border border-white/10 flex items-center justify-center transition-all shadow-lg" aria-label="Photo suivante">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <h3 id="modal-title" class="text-lg font-bold text-white tracking-wide">Titre du projet</h3>
+            <p id="modal-counter" class="text-xs text-brandGreen font-medium mt-1">Photo 1 sur 12</p>
+        </div>
+
+        <div id="modal-thumbnails" class="w-full max-w-4xl mt-4 flex items-center gap-3 overflow-x-auto pb-2 px-2 scrollbar-thin"></div>
+    </div>
+
+<!-- ==================== SECTION FORMULAIRE VERS WHATSAPP ==================== -->
+    <section id="contact-media" class="py-24 bg-brandDark relative z-10 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-brandGreen/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="reveal relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mc-ticket p-8 sm:p-12 rounded-3xl bg-brandCard/80 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+
+                <div class="mb-10">
+                    <p class="mc-eyebrow mb-4">Scène 03 — Action !</p>
+                    <h2 class="mc-title mb-3">Parler de votre <span class="text-brandGreen">projet média</span></h2>
+                    <p class="text-xs sm:text-sm text-gray-400">Remplissez les informations ci-dessous pour lancer directement la discussion sur WhatsApp.</p>
+                </div>
+
+                <!-- Formulaire : ids et name inchangés (utilisés par main-media.js) -->
+                <form id="whatsapp-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="client-name" class="block text-xs font-bold text-gray-300 mb-2">Nom &amp; Prénom</label>
+                            <input type="text" id="client-name" required autocomplete="name" placeholder="Ex: Jean Dupont" class="w-full px-4 py-3 rounded-xl bg-brandDark border border-white/10 text-white text-xs focus:border-brandGreen focus:outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="client-phone" class="block text-xs font-bold text-gray-300 mb-2">Numéro de téléphone / WhatsApp</label>
+                            <input type="tel" id="client-phone" required autocomplete="tel" inputmode="tel" placeholder="Ex: +229 01 00 00 00 00" class="w-full px-4 py-3 rounded-xl bg-brandDark border border-white/10 text-white text-xs focus:border-brandGreen focus:outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="client-service" class="block text-xs font-bold text-gray-300 mb-2">Besoin</label>
+                        <select id="client-service" class="w-full px-4 py-3 rounded-xl bg-brandDark border border-white/10 text-white text-xs focus:border-brandGreen focus:outline-none transition-all">
+                            <option value="Général / Pack 360">Sélectionner un service...</option>
+                            <option value="Vidéo Pub / Marque">Vidéo Pub / Marque</option>
+                            <option value="Fitness & Action">Fitness &amp; Action</option>
+                            <option value="Événementiel & Réunion">Événementiel &amp; Réunion</option>
+                            <option value="Photographie HD">Photographie HD</option>
+                        </select>
+                    </div>
+
+                    <details class="media-contact-details">
+                        <summary>Ajouter des détails</summary>
+                        <div class="media-contact-extra">
+                            <div>
+                                <span class="block text-xs font-bold text-gray-300">Vous êtes :</span>
+                                <div class="grid grid-cols-2 gap-4 mt-2">
+                                    <label class="flex items-center justify-center p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-brandGreen transition-all">
+                                        <input type="radio" name="client-type" value="Entreprise" checked class="accent-brandGreen mr-2">
+                                        <span class="text-xs font-bold text-white">Entreprise / Marque</span>
+                                    </label>
+                                    <label class="flex items-center justify-center p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-brandGreen transition-all">
+                                        <input type="radio" name="client-type" value="Particulier" class="accent-brandGreen mr-2">
+                                        <span class="text-xs font-bold text-white">Particulier</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="client-budget" class="block text-xs font-bold text-gray-300 mb-2">Votre budget prévisionnel</label>
+                                <input type="text" id="client-budget" placeholder="Ex: 150 000 FCFA" class="w-full px-4 py-3 rounded-xl bg-brandDark border border-white/10 text-white text-xs focus:border-brandGreen focus:outline-none transition-all">
+                            </div>
+                            <div class="media-contact-description">
+                                <label for="client-desc" class="block text-xs font-bold text-gray-300 mb-2">Description du projet (lieu, dates, détails)</label>
+                                <textarea id="client-desc" rows="3" placeholder="Parlez-nous de vos attentes..." class="w-full px-4 py-3 rounded-xl bg-brandDark border border-white/10 text-white text-xs focus:border-brandGreen focus:outline-none transition-all"></textarea>
+                            </div>
+                        </div>
+                    </details>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brandGreen to-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider hover:opacity-90 transition-all shadow-xl shadow-brandGreen/20 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Envoyer sur WhatsApp</span>
+                    </button>
+                    <p class="text-center text-[11px] text-gray-500 mt-2">Votre demande s'ouvrira directement dans WhatsApp avec les détails de votre projet.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer média compact avec uniquement des liens actifs. -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>Webvision<span>.</span></h3>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html#accueil">Accueil</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#contact">Contact &amp; Devis</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Webvision. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script JS : logique existante de la page média -->
+    <script src="js/main-media.js"></script>
+</body>
+</html>
