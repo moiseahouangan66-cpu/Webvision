@@ -382,19 +382,19 @@ document.addEventListener('DOMContentLoaded', () => { // Attend que le masque pa
         window.setTimeout(() => { // Attend la fin de l’ouverture avant de retirer l’état temporaire.
             document.documentElement.classList.remove('wv-page-arriving'); // Termine le mode arrivée après la révélation.
             transition.classList.remove('is-revealing'); // Nettoie l’animation de l’iris ouvert.
-        }, 940); // Synchronise le nettoyage avec la durée de l’ouverture.
+        }, 270); // Synchronise le nettoyage avec l’ouverture de 250 ms et une courte marge.
     } // Termine l’ouverture de l’iris sur Média.
     document.addEventListener('click', (event) => { // Observe tous les liens de retour vers l’accueil.
         const link = event.target.closest('a[href="index.html"], a[href^="index.html#"]'); // Repère le logo, le bouton retour et les liens de pied de page.
         if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) return; // Laisse les clics spéciaux au navigateur.
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // Garde la navigation immédiate si les mouvements sont réduits.
         event.preventDefault(); // Attend que l’iris couvre la page avant de naviguer.
-        transition.style.setProperty('--wv-transition-accent', '#D4AF37'); // Teinte la couverture avec l’accent doré de l’index.
-        transition.style.setProperty('--wv-transition-glow', 'rgb(212 175 55 / 0.9)'); // Ajoute le halo doré de l’univers Webvision.
-        transition.style.setProperty('--wv-transition-halo', 'rgb(192 192 192 / 0.34)'); // Ajoute le reflet argenté propre à l’index.
+        transition.style.setProperty('--wv-transition-accent', '#4B0082'); // Teinte l’arrivée sur l’index avec son aubergine.
+        transition.style.setProperty('--wv-transition-glow', 'rgb(212 175 55 / 0.3)'); // Ajoute un halo doré discret de l’univers Webvision.
+        transition.style.setProperty('--wv-transition-halo', 'rgb(192 192 192 / 0.14)'); // Ajoute un reflet argenté discret propre à l’index.
         try { sessionStorage.setItem('wvTransitionTarget', 'index'); } catch (error) { /* La couverture reste visible même sans stockage. */ } // Prépare l’ouverture de l’iris à l’arrivée sur l’index.
         transition.classList.add('is-covering'); // Referme l’iris avant le changement de page.
-        window.setTimeout(() => { window.location.href = link.href; }, 740); // Navigue après la couverture complète.
+        window.setTimeout(() => { window.location.href = link.href; }, 170); // Navigue juste après la couverture de 150 ms.
     }); // Termine l’interception des liens vers l’index.
 }); // Termine la transition de Média vers l’index.
 

@@ -41,8 +41,8 @@ html:has(#mc-hero) #mc-frame > .relative {
 } /* Termine l’animation du texte média. */
 
 /* Anime uniquement les deux lignes d’accroche ; le reste du contenu reste fixe. */
-html.js:has(#mc-hero) #mc-hero h1 > span:first-child { opacity: 0; animation: mcHeroTextFade 1300ms ease-in-out 120ms both; } /* Révèle d’abord « Capturer l'instant ». */
-html.js:has(#mc-hero) #mc-hero h1 > span:last-child { opacity: 0; animation: mcHeroTextFade 1300ms ease-in-out 420ms both; } /* Révèle ensuite « Sublimer votre image ». */
+html.js:has(#mc-hero) #mc-hero h1 > span:first-child { opacity: 0; animation: mcHeroTextFade 1300ms ease-in-out 2200ms both; } /* Révèle « Capturer l'instant » après un temps de lecture de la scène. */
+html.js:has(#mc-hero) #mc-hero h1 > span:last-child { opacity: 0; animation: mcHeroTextFade 1300ms ease-in-out 2550ms both; } /* Fait suivre « Sublimer votre image » avec un léger décalage doux. */
 
 /* Rend le texte visible sans délai lorsque la préférence de mouvement réduit est active. */
 @media (prefers-reduced-motion: reduce) { /* Suit les réglages d’accessibilité du système. */

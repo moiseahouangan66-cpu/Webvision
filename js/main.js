@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => { // Attend que le masque pa
         window.setTimeout(() => { // Attend la fin de l’ouverture avant de retirer l’état temporaire.
             document.documentElement.classList.remove('wv-page-arriving'); // Termine le mode arrivée après la révélation.
             transition.classList.remove('is-revealing'); // Nettoie l’animation de l’iris ouvert.
-        }, 940); // Synchronise le nettoyage avec la durée de l’ouverture.
+        }, 270); // Synchronise le nettoyage avec l’ouverture de 250 ms et une courte marge.
     } // Termine l’ouverture de l’iris sur l’index.
     document.addEventListener('click', (event) => { // Observe les liens directs vers le portfolio Média.
         const link = event.target.closest('a[href="portfolio-media.html"]'); // Repère le lien Explorer sans cibler les nouveaux onglets.
@@ -53,11 +53,11 @@ document.addEventListener('DOMContentLoaded', () => { // Attend que le masque pa
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // Garde la navigation immédiate si les mouvements sont réduits.
         event.preventDefault(); // Attend que l’iris couvre la page avant de naviguer.
         transition.style.setProperty('--wv-transition-accent', '#FFD600'); // Teinte la couverture avec l’accent jaune de la page Média.
-        transition.style.setProperty('--wv-transition-glow', 'rgb(255 214 0 / 0.96)'); // Ajoute le halo jaune de l’univers Média.
-        transition.style.setProperty('--wv-transition-halo', 'rgb(138 43 226 / 0.72)'); // Ajoute le reflet violet propre à Média.
+        transition.style.setProperty('--wv-transition-glow', 'rgb(255 214 0 / 0.34)'); // Ajoute un halo jaune discret de l’univers Média.
+        transition.style.setProperty('--wv-transition-halo', 'rgb(138 43 226 / 0.24)'); // Ajoute un reflet violet discret propre à Média.
         try { sessionStorage.setItem('wvTransitionTarget', 'media'); } catch (error) { /* La couverture reste visible même sans stockage. */ } // Prépare l’ouverture de l’iris à l’arrivée sur Média.
         transition.classList.add('is-covering'); // Referme l’iris avant le changement de page.
-        window.setTimeout(() => { window.location.href = link.href; }, 740); // Navigue après la couverture complète.
+        window.setTimeout(() => { window.location.href = link.href; }, 170); // Navigue juste après la couverture de 150 ms.
     }); // Termine l’interception des liens vers Média.
 }); // Termine la transition de l’index vers Média.
 
