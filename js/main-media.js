@@ -356,23 +356,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 
-// Animation du curseur personnalisé
-document.addEventListener('DOMContentLoaded', () => {
-    const cursor = document.createElement('div');
-    cursor.className = 'custom-cursor';
-    document.body.appendChild(cursor);
-
-    window.addEventListener('mousemove', (e) => {
-        cursor.style.left = `${e.clientX}px`;
-        cursor.style.top = `${e.clientY}px`;
-    });
-
-    document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
-        el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
-        el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
-    });
-});
-
 // Pilote l’iris de Média vers l’index et son ouverture à l’arrivée.
 document.addEventListener('DOMContentLoaded', () => { // Attend que le masque partagé soit présent avant de préparer les liens.
     const transition = document.querySelector('.wv-page-transition'); // Récupère l’unique iris des transitions entre pages.

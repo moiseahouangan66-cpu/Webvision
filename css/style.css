@@ -167,58 +167,12 @@ body {
 a, button, input, select, textarea, .cursor-pointer {
     cursor: pointer;
 }
-.custom-cursor {
-    pointer-events: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 24px;
-    height: 24px;
-    border: 2px solid #10b981;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.2s, height 0.2s, background-color 0.2s;
-    z-index: 9999;
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
-}
-.custom-cursor.hovered {
-    width: 48px;
-    height: 48px;
-    background-color: rgba(16, 185, 129, 0.15);
-    border-color: #34d399;
-}
-
 /* Curseur personnalisé pour l'Index (Point lumineux élégant) */
 body {
     cursor: default;
 }
 a, button, input, select, textarea, .cursor-pointer {
     cursor: pointer;
-}
-
-/* Le curseur principal (point lumineux) */
-.custom-cursor-index {
-    pointer-events: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 12px;
-    height: 12px;
-    background-color: #ffffff; /* Tu peux changer la couleur selon ton thème d'index (ex: blanc ou doré) */
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-    z-index: 9999;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
-}
-
-/* Effet au survol des liens ou boutons sur l'index */
-.custom-cursor-index.hovered {
-    width: 35px;
-    height: 35px;
-    background-color: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
 }
 
 /* --- 1. DOUBLE BANDE DÉFILANTE (MARQUEE) --- */
@@ -2121,8 +2075,6 @@ html:has(#accueil) .social-icons a:hover { border-color: var(--site-accent); bac
 html:has(#accueil) .footer-links ul li a:hover { color: var(--site-accent); }
 /* Garde la même identité sur les interactions et les halos de l’index. */
 html:has(#accueil) ::selection { background: var(--site-accent); color: var(--site-accent-text); }
-html:has(#accueil) .custom-cursor-index { background: var(--site-accent); box-shadow: 0 0 20px rgb(var(--site-accent-rgb) / 0.45); }
-html:has(#accueil) .custom-cursor-index.hovered { border-color: var(--site-accent); background: rgb(var(--site-accent-rgb) / 0.2); box-shadow: 0 0 24px rgb(var(--site-accent-rgb) / 0.35); }
 html:has(#accueil) #a-propos .group:hover { box-shadow: 0 0 30px rgb(var(--site-accent-rgb) / 0.12); }
 html:has(#accueil) .card-glow-pulse { animation: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -2644,7 +2596,7 @@ html:has(#mc-hero) #modal-next-img { z-index: 30; transform: translateX(100%); t
 html:has(#accueil) #realisations { padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem); background: var(--site-bg); color: var(--site-text); border-color: var(--site-border); } /* Reprend le fond aubergine et les filets du reste de l’index. */
 html:has(#accueil) .wv-realisations-inner { width: min(100%, 1200px); margin: 0 auto; } /* Centre la section dans la largeur éditoriale du site. */
 html:has(#accueil) .wv-realisations-heading { margin: 0 0 2rem; } /* Sépare le titre de la carte sans ajouter de texte décoratif. */
-html:has(#accueil) .wv-realisations-heading h2 { margin: 0; color: var(--site-text); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.055em; } /* Donne au titre une hiérarchie nette et adaptée aux écrans. */
+html:has(#accueil) .wv-realisations-heading h2 { margin: 0; background: linear-gradient(100deg, #F3D982 0%, #D4AF37 52%, #B88A24 100%); background-clip: text; color: transparent; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.055em; } /* Applique au seul mot un dégradé champagne et or plus doux. */
 html:has(#accueil) .wv-realisations-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } /* Prépare deux colonnes pour les projets futurs sur ordinateur. */
 html:has(#accueil) .wv-realisation-card { min-width: 0; overflow: hidden; border: 1px solid var(--site-border); background: var(--site-card); } /* Garde chaque réalisation lisible sans effet de survol mobile. */
 html:has(#accueil) .wv-realisation-card:only-child { grid-column: 1 / -1; } /* Étend l’unique projet sur toute la grille au lieu de laisser une demi-carte vide. */
@@ -2945,3 +2897,7 @@ html:has(#accueil) .wv-media-gateway-link:focus-visible { outline: 2px solid var
 @media (prefers-reduced-motion: reduce) {
     html:has(#accueil) .wv-media-gateway-link { transition: none; } /* Respecte la préférence de mouvement réduit sur le lien Média. */
 }
+
+/* Force le dégradé sur les lettres du titre Réalisations, sans colorer sa section. */
+html:has(#accueil) #realisations .wv-realisations-heading h2 { display: inline-block; background-image: linear-gradient(100deg, #F3D982 0%, #D4AF37 52%, #B88A24 100%) !important; background-clip: text !important; color: transparent !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; } /* Garde le dégradé champagne et or sur les seules lettres du titre. */
+

@@ -1,20 +1,3 @@
-// Animation du curseur spécifique pour l'Index
-document.addEventListener('DOMContentLoaded', () => {
-    const cursorIndex = document.createElement('div');
-    cursorIndex.className = 'custom-cursor-index';
-    document.body.appendChild(cursorIndex);
-
-    window.addEventListener('mousemove', (e) => {
-        cursorIndex.style.left = `${e.clientX}px`;
-        cursorIndex.style.top = `${e.clientY}px`;
-    });
-
-    document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
-        el.addEventListener('mouseenter', () => cursorIndex.classList.add('hovered'));
-        el.addEventListener('mouseleave', () => cursorIndex.classList.remove('hovered'));
-    });
-});
-
 // Lance l’entrée immersive uniquement après l’action explicite du visiteur.
 document.addEventListener('DOMContentLoaded', () => { // Attend que l’écran d’entrée et son bouton existent.
     const intro = document.getElementById('wv-intro'); // Récupère le rideau doré d’accueil.
@@ -222,8 +205,7 @@ document.addEventListener('DOMContentLoaded', () => { // Attend que les filtres 
             updateServiceFeedback(); // Confirme combien d’offres le visiteur a révélées.
             if (serviceGsapReady && !reduceServiceMotion) { // Anime la cascade uniquement si GSAP est actif et autorisé.
                 const visibleCards = serviceCards.filter((card) => !card.hidden); // Prépare les seules cartes visibles.
-                const visibleCardSurfaces = visibleCards.map((card) => card.querySelector('.wv-service-card-rotator') || card); // Anime la surface interne sans interrompre la timeline de scroll de la carte extérieure.
-                window.gsap.fromTo(visibleCardSurfaces, { autoAlpha: 0, y: 30, filter: 'blur(5px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.65, stagger: 0.11, ease: 'power3.out', overwrite: 'auto', onComplete: () => window.ScrollTrigger.refresh() }); // Révèle les cartes en profondeur sans interrompre leur retournement puis recalcule les repères.
+                window.gsap.fromTo(visibleCards, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.11, ease: 'power3.out', overwrite: 'auto', onComplete: () => window.ScrollTrigger.refresh() }); // Révèle les cartes visibles sans modifier les faces 3D, puis recalcule les repères.
             } else if (serviceGsapReady) { // Met à jour les repères sans lancer de mouvement réduit.
                 window.ScrollTrigger.refresh(); // Recalcule les seuils après le changement de hauteur de la grille.
             } // Termine la mise à jour animée ou immédiate de la grille.
